@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="MicroPal firmware updates and release information.">
+  <title>MicroPal Updates</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="MicroPal Updates home">
+        <span class="brand-mark">M</span>
+        <span>MICROPAL <small>UPDATE CENTER</small></span>
+      </a>
+      <span class="top-tag">ESP8266 EDITION</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">FIRMWARE • RELEASES • CHANGELOG</p>
+          <h1>Keep your<br><span>MicroPal up to date.</span></h1>
+          <p class="hero-text">iPhone-style manual updates for MicroPal. Check for new releases, read release notes on your OLED, and tap Update only when you choose.</p>
+          <a class="button button-primary" href="#latest">View latest release <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="device-art" aria-label="Illustration of a MicroPal handheld device">
+          <div class="device">
+            <div class="device-screen">
+              <div class="screen-top"><span>MICROPAL</span><span class="wifi">◔</span></div>
+              <div class="pixel-dog" aria-hidden="true">
+                <i class="ear ear-left"></i><i class="ear ear-right"></i>
+                <i class="dog-body"></i><i class="eye eye-left"></i><i class="eye eye-right"></i>
+                <i class="nose"></i><i class="cheek cheek-left"></i><i class="cheek cheek-right"></i>
+              </div>
+              <div class="screen-bars"><b></b><b></b><b></b></div>
+            </div>
+            <div class="device-button"></div>
+          </div>
+          <div class="glow"></div>
+        </div>
+      </section>
+
+      <section class="release-grid" id="latest">
+        <article class="panel latest-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">LATEST PUBLISHED RELEASE</p><h2 id="release-title">Loading release…</h2></div>
+            <span class="status-pill" id="release-status">Checking</span>
+          </div>
+          <div class="release-version-row"><span class="version" id="release-version">—</span><span class="muted" id="release-date">Release date not set</span></div>
+          <p class="release-notes" id="release-notes">Reading the public update manifest.</p>
+          <div class="release-actions">
+            <a class="button button-primary disabled" id="download-firmware" href="#" aria-disabled="true">Firmware not published</a>
+            <button class="button button-secondary" id="refresh-release" type="button">Refresh release</button>
+          </div>
+          <p class="micro-note" id="manifest-message">This page reads manifest.json from this GitHub Pages site.</p>
+        </article>
+
+        <aside class="panel device-panel">
+          <p class="eyebrow">ON YOUR DEVICE</p>
+          <h2>Update like an iPhone.</h2>
+          <ol class="steps">
+            <li><span>1</span><div><b>Connect Wi-Fi</b><small>Save your network in MicroPal Settings.</small></div></li>
+            <li><span>2</span><div><b>Open iOS Updates</b><small>Settings → iOS Updates (never auto-installs).</small></div></li>
+            <li><span>3</span><div><b>Review and install</b><small>Choose Details, then tap Update.</small></div></li>
+          </ol>
+          <div class="caution">Keep MicroPal powered while an update is installing. Do not disconnect the battery or reset the device.</div>
+        </aside>
+      </section>
+
+      <section class="panel builder-panel" id="publish">
+        <div class="builder-intro">
+          <p class="eyebrow">MAINTAINER TOOL</p>
+          <h2>Prepare a new release.</h2>
+          <p>Use the form or switch to <strong>Edit JSON Directly</strong> to edit raw <code>manifest.json</code> code live, format it, copy it, or download it for your GitHub repo.</p>
+          <div class="mode-tabs" role="tablist" aria-label="Editor mode">
+            <button class="tab-btn active" id="tab-form" type="button" role="tab" aria-selected="true">Form Builder</button>
+            <button class="tab-btn" id="tab-json" type="button" role="tab" aria-selected="false">Edit JSON Directly</button>
+          </div>
+        </div>
+
+        <form id="manifest-form" class="manifest-form">
+          <label>Version <input id="version-input" name="version" value="1.0.1" required pattern="[0-9]+\.[0-9]+\.[0-9]+" placeholder="1.0.1"></label>
+          <label>Release title <input id="title-input" name="title" value="laPorciM Update" maxlength="70" required placeholder="MicroPal update"></label>
+          <label class="full">Direct HTTPS firmware .bin URL <input id="url-input" name="firmware_url" type="url" required value="https://raw.githubusercontent.com/deathzone3002/MicroPal_web/main/firmware/MicroPal.bin" placeholder="https://raw.githubusercontent.com/deathzone3002/MicroPal_web/main/firmware/MicroPal.bin"></label>
+          <label>Optional MD5 checksum <input id="md5-input" name="md5" maxlength="32" placeholder="32 hexadecimal characters"></label>
+          <label class="full">What's new? <textarea id="notes-input" name="notes" rows="4" maxlength="500" required>Updates device name to laPorciM.</textarea></label>
+          <div class="form-actions full">
+            <button class="button button-primary" type="submit">Download manifest.json</button>
+            <button class="button button-secondary" id="preview-manifest" type="button">Preview JSON</button>
+          </div>
+          <p class="form-help full" id="builder-message">After downloading, replace manifest.json in your GitHub repository and push.</p>
+          <pre class="json-preview full" id="json-preview" hidden></pre>
+        </form>
+
+        <div id="direct-json-editor" class="direct-json-editor" hidden>
+          <div class="editor-toolbar">
+            <span class="editor-filename">manifest.json</span>
+            <div class="editor-mini-actions">
+              <button class="button button-secondary btn-sm" id="load-live-json" type="button">Load Published JSON</button>
+              <button class="button button-secondary btn-sm" id="format-json" type="button">Format / Validate</button>
+              <button class="button button-secondary btn-sm" id="copy-json" type="button">Copy Code</button>
+            </div>
+          </div>
+          <textarea id="raw-json-textarea" class="raw-json-box" rows="14" spellcheck="false" aria-label="Direct JSON code editor"></textarea>
+          <div class="form-actions">
+            <button class="button button-primary" id="download-raw-json" type="button">Download manifest.json</button>
+            <button class="button button-secondary" id="apply-json-to-form" type="button">Sync to Form</button>
+          </div>
+          <p class="form-help" id="json-editor-message">Edit the raw JSON code directly above. Click Format / Validate to check syntax before downloading or pasting into GitHub.</p>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="small-card"><span class="card-icon">↻</span><h3>iPhone-style updates</h3><p>Never updates in the background. You open Settings → iOS Updates, read the notes, and tap Update.</p></article>
+        <article class="small-card"><span class="card-icon">▤</span><h3>Release notes</h3><p>Each release includes a version, title, and notes rendered right on the MicroPal OLED.</p></article>
+        <article class="small-card"><span class="card-icon">{ }</span><h3>Direct JSON editor</h3><p>Edit manifest.json code directly on this page, validate syntax, and copy or download in one click.</p></article>
+      </section>
+    </main>
+
+    <footer><span>© <span id="year"></span> MicroPal • Created by Adham</span><span>Independent hobby firmware project</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

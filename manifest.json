@@ -1,0 +1,9 @@
+{
+  "product": "MicroPal",
+  "version": "1.0.1",
+  "title": "laPorciM Update",
+  "firmware_url": "https://raw.githubusercontent.com/deathzone3002/MicroPal_web/main/firmware/MicroPal.bin",
+  "md5": "",
+  "notes": "Updates MicroPal display name to laPorciM.",
+  "published": "2026-12-11"
+}
